@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>qikj</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h1>qikj</h1>
+  <div class="topbar-actions">
+    <span id="status-line" class="status-line"></span>
+    <button id="btn-sync">Sync from Jira</button>
+    <button id="btn-full-sync" title="Re-pull everything, ignoring last sync time">Full sync</button>
+    <button id="btn-fields">Fields</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="issue-list">
+    <table id="issue-table">
+      <thead>
+        <tr>
+          <th></th>
+          <th>Key</th>
+          <th>Type</th>
+          <th>Summary</th>
+          <th>Status</th>
+          <th>Assignee</th>
+          <th>Priority</th>
+          <th>Updated</th>
+        </tr>
+      </thead>
+      <tbody id="issue-rows">
+        <tr><td colspan="8" class="empty">No issues cached yet. Click "Sync from Jira" to pull some in.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <aside id="detail-panel" class="detail-panel hidden">
+    <div class="detail-header">
+      <h2 id="detail-key">—</h2>
+      <button id="btn-close-detail">&times;</button>
+    </div>
+
+    <label>Summary
+      <input type="text" id="field-summary" data-field="summary">
+    </label>
+
+    <label>Status
+      <input type="text" id="field-status" data-field="status">
+    </label>
+
+    <label>Assignee
+      <input type="text" id="field-assignee" data-field="assignee">
+    </label>
+
+    <label>Priority
+      <input type="text" id="field-priority" data-field="priority">
+    </label>
+
+    <label>Description
+      <textarea id="field-description" data-field="description" rows="6"></textarea>
+    </label>
+
+    <div class="detail-meta">
+      <div>Created: <span id="meta-created">—</span> by <span id="meta-creator">—</span></div>
+      <div>Last synced: <span id="meta-synced">—</span></div>
+    </div>
+
+    <div class="detail-actions">
+      <span id="dirty-indicator" class="dirty-indicator hidden">● unsaved changes</span>
+      <button id="btn-save" disabled>Save to Jira</button>
+    </div>
+  </aside>
+</main>
+
+<div id="fields-modal" class="modal hidden">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>Discovered fields</h2>
+      <button id="btn-close-fields">&times;</button>
+    </div>
+    <p class="modal-hint">Pulled from <code>/rest/api/2/field</code> on your Jira instance. Custom fields are instance-specific.</p>
+    <button id="btn-refresh-fields">Re-discover fields from Jira</button>
+    <table id="fields-table">
+      <thead><tr><th>ID</th><th>Name</th><th>Type</th><th>Custom</th></tr></thead>
+      <tbody id="fields-rows"></tbody>
+    </table>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
